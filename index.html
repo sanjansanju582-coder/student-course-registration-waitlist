@@ -1,0 +1,812 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ElectiveFlow — Student Course Registration & Waitlist System</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Sidebar Navigation -->
+    <aside class="sidebar" id="sidebar">
+      <div class="brand">
+        <div class="brand-mark" aria-hidden="true">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path>
+            <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path>
+            <path d="M8 7h8"></path>
+            <path d="M8 11h6"></path>
+          </svg>
+        </div>
+        <div>
+          <div class="brand-title">ElectiveFlow</div>
+          <div class="brand-sub">Course & Waitlist System</div>
+        </div>
+      </div>
+
+      <nav class="nav" aria-label="Primary Navigation">
+        <div class="nav-label">Workspace</div>
+        <button class="nav-item active" data-view="courses">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1"></rect><rect x="14" y="3" width="7" height="7" rx="1"></rect><rect x="14" y="14" width="7" height="7" rx="1"></rect><rect x="3" y="14" width="7" height="7" rx="1"></rect></svg>
+          <span>Dashboard & Courses</span>
+        </button>
+        <button class="nav-item" data-view="enroll">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle><line x1="19" y1="8" x2="19" y2="14"></line><line x1="22" y1="11" x2="16" y2="11"></line></svg>
+          <span>Register & Withdraw</span>
+        </button>
+        <button class="nav-item" data-view="search">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+          <span>Search Records</span>
+        </button>
+
+        <div class="nav-label">Data Structures & Deliverables</div>
+        <button class="nav-item" data-view="visualizer">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="7" width="6" height="10" rx="1"></rect><rect x="16" y="7" width="6" height="10" rx="1"></rect><path d="M8 12h8"></path><path d="m13 9 3 3-3 3"></path></svg>
+          <span>Memory & Queue Lab</span>
+        </button>
+        <button class="nav-item" data-view="report">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><line x1="16" y1="13" x2="8" y2="13"></line><line x1="16" y1="17" x2="8" y2="17"></line></svg>
+          <span>Course-wise Report</span>
+        </button>
+        <button class="nav-item" data-view="submission">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11l3 3L22 4"></path><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"></path></svg>
+          <span>Submission Pack</span>
+        </button>
+        <button class="nav-item" data-view="code">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="16 18 22 12 16 6"></polyline><polyline points="8 6 2 12 8 18"></polyline></svg>
+          <span>C Source & CO Map</span>
+        </button>
+      </nav>
+
+      <div class="sidebar-footer">
+        <div class="heap-widget">
+          <div class="heap-widget-header">
+            <span>Heap Array Capacity</span>
+            <span class="mono" id="sidebarHeapCap">4 / 4</span>
+          </div>
+          <div class="heap-bar">
+            <div class="heap-bar-fill" id="sidebarHeapBar" style="width: 100%"></div>
+          </div>
+          <div class="heap-meta mono" id="sidebarHeapBytes">malloc: 0 B · Queue: 0 nodes</div>
+        </div>
+        <div class="sidebar-actions">
+          <button class="btn btn-ghost btn-sm" id="btnResetDemo" title="Restore sample courses & students">Reset Demo</button>
+          <button class="btn btn-ghost btn-sm text-danger" id="btnClearAll" title="Free all courses and students">Free All</button>
+        </div>
+        <div class="co-chips">
+          <span class="co-pill">CO1</span>
+          <span class="co-pill">CO2</span>
+          <span class="co-pill">CO4</span>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Content Area -->
+    <div class="main-wrap">
+      <!-- Top Bar -->
+      <header class="topbar">
+        <div class="topbar-left">
+          <button class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Toggle Menu">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="3" y1="6" x2="21" y2="6"></line><line x1="3" y1="12" x2="21" y2="12"></line><line x1="3" y1="18" x2="21" y2="18"></line></svg>
+          </button>
+          <div>
+            <h1 class="page-title" id="pageTitle">Dashboard & Elective Courses</h1>
+            <p class="page-subtitle" id="pageSubtitle">Manage elective capacities, confirmed dynamic arrays, and FIFO waiting queues.</p>
+          </div>
+        </div>
+        <div class="topbar-right">
+          <button class="btn btn-secondary" id="quickLogToggle" title="Toggle C Operation Trace Log">
+            <span class="dot-live"></span>
+            <span>Trace Log</span>
+            <span class="badge badge-neutral" id="logCountBadge">0</span>
+          </button>
+          <button class="btn btn-primary" id="topAddCourseBtn">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg>
+            <span>Add Course</span>
+          </button>
+        </div>
+      </header>
+
+      <!-- Views Container -->
+      <main class="content">
+        <!-- VIEW 1: Dashboard & Courses -->
+        <section class="view active" id="view-courses">
+          <!-- KPI Row -->
+          <div class="kpi-grid">
+            <div class="kpi-card">
+              <div class="kpi-label">Elective Courses</div>
+              <div class="kpi-value" id="kpiCourses">0</div>
+              <div class="kpi-foot" id="kpiCoursesFoot">Dynamic array capacity: 4</div>
+            </div>
+            <div class="kpi-card">
+              <div class="kpi-label">Total Capacity</div>
+              <div class="kpi-value" id="kpiCapacity">0</div>
+              <div class="kpi-foot">Allocated student slots</div>
+            </div>
+            <div class="kpi-card kpi-blue">
+              <div class="kpi-label">Confirmed Seats</div>
+              <div class="kpi-value" id="kpiConfirmed">0</div>
+              <div class="kpi-foot" id="kpiUtilFoot">0% utilization</div>
+            </div>
+            <div class="kpi-card kpi-amber">
+              <div class="kpi-label">Waitlisted Students</div>
+              <div class="kpi-value" id="kpiWaitlisted">0</div>
+              <div class="kpi-foot">Across FIFO linked queues</div>
+            </div>
+            <div class="kpi-card kpi-green">
+              <div class="kpi-label">Vacant Seats</div>
+              <div class="kpi-value" id="kpiVacant">0</div>
+              <div class="kpi-foot">Available for instant seat</div>
+            </div>
+          </div>
+
+          <!-- Constraints Banner -->
+          <div class="constraints-strip">
+            <div class="strip-item"><span class="strip-dot blue"></span>Unique Course ID enforced</div>
+            <div class="strip-item"><span class="strip-dot amber"></span>Overflow auto-enqueued in FIFO Waitlist</div>
+            <div class="strip-item"><span class="strip-dot green"></span>Withdrawal auto-promotes Waitlist #1</div>
+            <div class="strip-item"><span class="strip-dot slate"></span>Duplicate USN per course blocked</div>
+          </div>
+
+          <!-- Courses Toolbar -->
+          <div class="section-bar">
+            <div class="section-title-group">
+              <h2>Elective Courses</h2>
+              <span class="badge badge-neutral" id="courseFilterCount">0 courses</span>
+            </div>
+            <div class="filter-pills" id="courseFilterPills">
+              <button class="pill active" data-filter="all">All</button>
+              <button class="pill" data-filter="open">Seats Open</button>
+              <button class="pill" data-filter="full">Full / Waitlisted</button>
+            </div>
+          </div>
+
+          <!-- Courses Grid -->
+          <div class="courses-grid" id="coursesGrid"></div>
+        </section>
+
+        <!-- VIEW 2: Register & Withdraw -->
+        <section class="view" id="view-enroll">
+          <div class="two-col">
+            <!-- Register Form Card -->
+            <div class="card">
+              <div class="card-header">
+                <div>
+                  <h2 class="card-title">Register Student</h2>
+                  <p class="card-desc">Confirms immediately if a seat is vacant; otherwise enqueues at the rear of the FIFO waiting list.</p>
+                </div>
+                <span class="struct-tag">registerStudent()</span>
+              </div>
+
+              <form id="registerForm" class="form" novalidate>
+                <div class="field">
+                  <label for="regCourse">Select Elective Course</label>
+                  <select id="regCourse" required></select>
+                  <div class="live-hint" id="regCourseHint"></div>
+                </div>
+                <div class="form-row">
+                  <div class="field">
+                    <label for="regUsn">Student USN</label>
+                    <input type="text" id="regUsn" class="mono" placeholder="e.g. 1BM24CS012" maxlength="19" required />
+                  </div>
+                  <div class="field">
+                    <label for="regName">Student Full Name</label>
+                    <input type="text" id="regName" placeholder="e.g. Siddharth Rao" maxlength="63" required />
+                  </div>
+                </div>
+                <div class="quick-fill-row">
+                  <span class="muted-xs">Sample USN:</span>
+                  <button type="button" class="chip-btn" id="btnGenUsn">Auto-generate next USN</button>
+                </div>
+                <div class="form-actions">
+                  <button type="submit" class="btn btn-primary" id="regSubmitBtn">Register Student</button>
+                </div>
+              </form>
+              <div class="inline-feedback" id="regFeedback" role="status" aria-live="polite"></div>
+            </div>
+
+            <!-- Withdraw Form Card -->
+            <div class="card">
+              <div class="card-header">
+                <div>
+                  <h2 class="card-title">Withdraw Student & Auto-Promote</h2>
+                  <p class="card-desc">Removing a confirmed student shifts the dynamic array and auto-promotes the front eligible student from the waitlist.</p>
+                </div>
+                <span class="struct-tag">withdrawStudent()</span>
+              </div>
+
+              <form id="withdrawForm" class="form" novalidate>
+                <div class="field">
+                  <label for="wdCourse">Select Course</label>
+                  <select id="wdCourse" required></select>
+                </div>
+                <div class="field">
+                  <label for="wdStudent">Select Enrolled or Waitlisted Student</label>
+                  <select id="wdStudent" required></select>
+                </div>
+
+                <div class="promotion-preview" id="promotionPreview"></div>
+
+                <div class="form-actions">
+                  <button type="submit" class="btn btn-danger" id="wdSubmitBtn">Withdraw Student</button>
+                </div>
+              </form>
+              <div class="inline-feedback" id="wdFeedback" role="status" aria-live="polite"></div>
+            </div>
+          </div>
+
+          <!-- Selected Course Live Snapshot -->
+          <div class="card mt-20">
+            <div class="card-header">
+              <div>
+                <h2 class="card-title">Quick Course Roster Snapshot</h2>
+                <p class="card-desc">Click any student chip's withdraw icon to immediately test removal and FIFO waitlist promotion.</p>
+              </div>
+              <select id="snapshotCourseSelect" class="select-compact" aria-label="Snapshot Course"></select>
+            </div>
+            <div id="enrollSnapshot" class="snapshot-grid"></div>
+          </div>
+        </section>
+
+        <!-- VIEW 3: Search Registrations -->
+        <section class="view" id="view-search">
+          <div class="card">
+            <div class="card-header search-header">
+              <div class="segmented" role="tablist" aria-label="Search mode">
+                <button class="seg-btn active" data-search-mode="usn" role="tab">Search by Student USN</button>
+                <button class="seg-btn" data-search-mode="course" role="tab">Search by Course ID</button>
+              </div>
+            </div>
+            <form id="searchForm" class="search-bar" novalidate>
+              <div class="search-input-wrap">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+                <input type="text" id="searchInput" class="mono" placeholder="Enter Student USN (e.g. 1BM24CS002)" autocomplete="off" />
+              </div>
+              <button type="submit" class="btn btn-primary">Search</button>
+              <button type="button" class="btn btn-secondary" id="searchClearBtn">Clear</button>
+            </form>
+            <div class="quick-picks" id="searchQuickPicks"></div>
+          </div>
+
+          <div id="searchResults" class="mt-20"></div>
+        </section>
+
+        <!-- VIEW 4: Memory & Queue Lab (Visualizer) -->
+        <section class="view" id="view-visualizer">
+          <div class="card">
+            <div class="card-header">
+              <div>
+                <h2 class="card-title">Live Data Structures & Heap Memory Inspector</h2>
+                <p class="card-desc">Visualizes the C <code>struct Course</code> layout: dynamic array <code>Student *registered</code> and pointer-based FIFO <code>WaitlistQueue</code>.</p>
+              </div>
+              <div class="viz-controls">
+                <select id="vizCourseSelect" class="select-compact" aria-label="Course to inspect"></select>
+                <button class="btn btn-secondary btn-sm" id="vizExpandCapBtn" title="Simulate realloc() to add +1 seat and auto-promote">
+                  +1 Seat (realloc)
+                </button>
+              </div>
+            </div>
+
+            <div class="viz-struct-banner" id="vizStructBanner"></div>
+
+            <!-- Dynamic Array Visualization -->
+            <div class="viz-section">
+              <div class="viz-section-head">
+                <div>
+                  <h3>1. Confirmed Roster — Dynamic Array (<code>Student *registered</code>)</h3>
+                  <p>Contiguous heap block allocated with <code>calloc(capacity, sizeof(Student))</code>. O(1) index access; left-shift on withdrawal.</p>
+                </div>
+                <span class="mono addr-badge" id="vizArrayAddr">Base: 0x2A00</span>
+              </div>
+              <div class="array-slots" id="vizArraySlots"></div>
+            </div>
+
+            <!-- Linked FIFO Queue Visualization -->
+            <div class="viz-section">
+              <div class="viz-section-head">
+                <div>
+                  <h3>2. Waiting List — Pointer-based FIFO Queue (<code>struct WaitlistNode</code>)</h3>
+                  <p>Enqueues at <code>rear</code> (O(1)) and dequeues from <code>front</code> (O(1)) on seat release for fair FCFS allocation.</p>
+                </div>
+                <div class="ptr-legend">
+                  <span class="ptr-tag front">front</span>
+                  <span class="ptr-tag rear">rear</span>
+                </div>
+              </div>
+              <div class="queue-track" id="vizQueueTrack"></div>
+            </div>
+          </div>
+
+          <!-- System Course Array Memory Map -->
+          <div class="card mt-20">
+            <div class="card-header">
+              <div>
+                <h2 class="card-title">Top-Level Dynamic Course Array (<code>Course *courses</code>)</h2>
+                <p class="card-desc">Grows automatically via <code>realloc()</code> when <code>count == arrayCapacity</code> (initial capacity = 4, doubling strategy).</p>
+              </div>
+              <span class="mono addr-badge" id="vizSysStats">count: 0 / cap: 4</span>
+            </div>
+            <div class="sys-array-strip" id="vizSysArray"></div>
+            <div class="memory-breakdown" id="vizMemBreakdown"></div>
+          </div>
+        </section>
+
+        <!-- VIEW 5: Course-wise Report -->
+        <section class="view" id="view-report">
+          <div class="card no-print">
+            <div class="card-header">
+              <div>
+                <h2 class="card-title">Course-wise Registration, Waitlist & Vacancy Report</h2>
+                <p class="card-desc">Complete summary grouped by elective course, matching the required report functionality.</p>
+              </div>
+              <div class="btn-group">
+                <button class="btn btn-secondary" id="btnExportCsv">
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg>
+                  Export CSV
+                </button>
+                <button class="btn btn-primary" id="btnPrintReport">
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 6 2 18 2 18 9"></polyline><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"></path><rect x="6" y="14" width="12" height="8"></rect></svg>
+                  Print Report
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <div class="print-header">
+            <h1>Student Course Registration & Waitlist Report</h1>
+            <p id="printTimestamp"></p>
+          </div>
+
+          <div id="reportContainer" class="report-list mt-20"></div>
+        </section>
+
+        <!-- VIEW 6: Submission Pack (Deliverables) -->
+        <section class="view" id="view-submission">
+          <div class="card no-print">
+            <div class="card-header">
+              <div>
+                <h2 class="card-title">Project Submission Pack</h2>
+                <p class="card-desc">Everything required by the General Instructions: data structure justification, algorithms, flowchart, edge-case handling, live test suite, sample CLI output, and project report.</p>
+              </div>
+              <div class="btn-group" style="flex-wrap:wrap;">
+                <a class="btn btn-secondary" href="Student_Course_Registration_Waitlist.pptx" download style="text-decoration:none;">Download PPT (.pptx)</a>
+                <button class="btn btn-secondary" id="btnDownloadReportMd">Download Report (.md)</button>
+                <button class="btn btn-secondary" id="btnDownloadCodeFromSub">Download C (.c)</button>
+                <button class="btn btn-primary" id="btnPrintSubmission">Print / Save PDF</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="print-header submission-print-head">
+            <h1>Student Course Registration & Waitlist System — Project Report</h1>
+            <p>CO1, CO2, CO4 · ISO C11 · Hybrid Dynamic Array & Pointer-Linked FIFO Queue</p>
+          </div>
+
+          <!-- Data Structure Justification -->
+          <div class="card mt-20 sub-card">
+            <div class="card-header">
+              <div>
+                <h2 class="card-title">1. Data Structure Selection & Justification</h2>
+                <p class="card-desc">Why a hybrid design of nested structs, two dynamic arrays, and a linked FIFO queue best fits this problem.</p>
+              </div>
+            </div>
+            <div class="table-wrap">
+              <table class="data-table">
+                <thead>
+                  <tr><th>Component</th><th>Data Structure</th><th>Why Chosen</th><th>Rejected Alternative</th></tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td><code>CourseSystem.courses</code></td>
+                    <td>Dynamic Array (<code>Course *</code> + <code>realloc</code>)</td>
+                    <td>Unknown number of electives at compile time; doubles capacity automatically for amortized O(1) growth.</td>
+                    <td>Fixed-size array (wastes space or hits hard course limit).</td>
+                  </tr>
+                  <tr>
+                    <td><code>Course.registered</code></td>
+                    <td>Dynamic Array (<code>Student *</code> + <code>calloc</code>)</td>
+                    <td>Enrolment capacity is fixed per course at creation; gives O(1) seat indexing and exact heap sizing.</td>
+                    <td>Static 2D matrix (rigid and memory-wasteful).</td>
+                  </tr>
+                  <tr>
+                    <td><code>Course.waitlist</code></td>
+                    <td>Pointer-Linked FIFO Queue (<code>front</code>/<code>rear</code>)</td>
+                    <td>Enforces fair FCFS promotion with O(1) <code>enqueue</code>/<code>dequeue</code> and unbounded waitlist length.</td>
+                    <td>Stack / LIFO (unfair — promotes latest applicant first).</td>
+                  </tr>
+                  <tr>
+                    <td>Record Grouping</td>
+                    <td>Nested <code>struct</code> types + Pointers</td>
+                    <td>Cleanly encapsulates USN, name, course capacity, roster pointer, and queue pointers.</td>
+                    <td>Unrelated parallel arrays (error-prone and hard to maintain).</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <!-- Overflow / Underflow / Edge-case Matrix -->
+          <div class="card mt-20 sub-card">
+            <div class="card-header">
+              <div>
+                <h2 class="card-title">2. Overflow, Underflow, Empty-Structure & Validation Handling</h2>
+                <p class="card-desc">Defensive checks built into <code>course_registration.c</code> and mirrored in the web app.</p>
+              </div>
+            </div>
+            <div class="table-wrap">
+              <table class="data-table">
+                <thead>
+                  <tr><th>Condition</th><th>Category</th><th>System Handling</th></tr>
+                </thead>
+                <tbody>
+                  <tr><td>Course array reaches <code>arrayCapacity</code></td><td><span class="badge badge-blue">Overflow</span></td><td>Doubles array via <code>realloc()</code>; checks <code>NULL</code> safely before updating pointer.</td></tr>
+                  <tr><td>Course seats reach <code>capacity</code></td><td><span class="badge badge-amber">Overflow</span></td><td>Automatically routes request to rear of FIFO <code>WaitlistQueue</code> (no data loss).</td></tr>
+                  <tr><td><code>dequeue()</code> on empty waitlist</td><td><span class="badge badge-neutral">Underflow</span></td><td><code>isQueueEmpty()</code> returns 0 safely; <code>front</code> & <code>rear</code> remain <code>NULL</code>.</td></tr>
+                  <tr><td>Empty course list / roster / waitlist</td><td><span class="badge badge-neutral">Empty</span></td><td>Displays clear empty-state messages without null-pointer dereferencing.</td></tr>
+                  <tr><td>Duplicate Course ID or USN in course</td><td><span class="badge badge-red">Constraint</span></td><td>Case-insensitive normalized check across both confirmed array & waitlist queue.</td></tr>
+                  <tr><td>Non-numeric, whitespace, or out-of-range input</td><td><span class="badge badge-red">Invalid</span></td><td><code>trimWhitespace()</code> + <code>strtol()</code> parsing; enforces <code>1 &lt;= capacity &lt;= 500</code>.</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <!-- Flowchart / Design Diagram (Inline SVG for sharp offline & print rendering) -->
+          <div class="card mt-20 sub-card">
+            <div class="card-header">
+              <div>
+                <h2 class="card-title">3. System Design & Flowchart Diagram</h2>
+                <p class="card-desc">Control flow for <code>registerStudent()</code> and <code>withdrawStudent()</code> with automatic waitlist promotion.</p>
+              </div>
+            </div>
+            <div class="svg-diagram-wrap">
+              <svg viewBox="0 0 920 330" width="100%" role="img" aria-label="Registration and withdrawal flowchart">
+                <defs>
+                  <marker id="arrowBlue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                    <path d="M 0 1 L 10 5 L 0 9 z" fill="#1d4ed8" />
+                  </marker>
+                  <marker id="arrowAmber" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                    <path d="M 0 1 L 10 5 L 0 9 z" fill="#d97706" />
+                  </marker>
+                  <marker id="arrowGreen" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                    <path d="M 0 1 L 10 5 L 0 9 z" fill="#059669" />
+                  </marker>
+                  <marker id="arrowSlate" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                    <path d="M 0 1 L 10 5 L 0 9 z" fill="#64748b" />
+                  </marker>
+                </defs>
+
+                <!-- Left panel: REGISTER -->
+                <rect x="10" y="10" width="435" height="310" rx="14" fill="#f8fafc" stroke="#e2e8f0" stroke-width="1.5"/>
+                <text x="28" y="34" font-family="Inter, sans-serif" font-size="13" font-weight="700" fill="#0f172a">A. registerStudent(courseId, usn, name)</text>
+
+                <rect x="115" y="50" width="225" height="36" rx="18" fill="#1d4ed8"/>
+                <text x="227" y="72" text-anchor="middle" font-family="Inter, sans-serif" font-size="12" font-weight="600" fill="#fff">Normalize &amp; Validate Input</text>
+                <line x1="227" y1="86" x2="227" y2="112" stroke="#1d4ed8" stroke-width="2" marker-end="url(#arrowBlue)"/>
+
+                <rect x="95" y="114" width="265" height="40" rx="8" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+                <text x="227" y="138" text-anchor="middle" font-family="Inter, sans-serif" font-size="11.5" font-weight="600" fill="#0f172a">USN already in roster OR waitlist?</text>
+
+                <line x1="360" y1="134" x2="395" y2="134" stroke="#64748b" stroke-width="1.8" marker-end="url(#arrowSlate)"/>
+                <text x="373" y="127" font-family="Inter, sans-serif" font-size="10" font-weight="600" fill="#64748b">Yes</text>
+                <rect x="398" y="114" width="38" height="40" rx="6" fill="#fef2f2" stroke="#fecaca"/>
+                <text x="417" y="138" text-anchor="middle" font-family="Inter, sans-serif" font-size="9.5" font-weight="700" fill="#b91c1c">Stop</text>
+
+                <line x1="227" y1="154" x2="227" y2="180" stroke="#1d4ed8" stroke-width="2" marker-end="url(#arrowBlue)"/>
+                <text x="235" y="170" font-family="Inter, sans-serif" font-size="10" font-weight="600" fill="#1d4ed8">No</text>
+
+                <rect x="105" y="182" width="245" height="38" rx="8" fill="#ffffff" stroke="#1d4ed8" stroke-width="1.5"/>
+                <text x="227" y="205" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="11.5" font-weight="600" fill="#1d4ed8">registeredCount &lt; capacity ?</text>
+
+                <line x1="160" y1="220" x2="118" y2="252" stroke="#059669" stroke-width="2" marker-end="url(#arrowGreen)"/>
+                <text x="120" y="236" font-family="Inter, sans-serif" font-size="10" font-weight="600" fill="#047857">Yes</text>
+                <rect x="26" y="254" width="185" height="48" rx="8" fill="#ecfdf5" stroke="#059669" stroke-width="1.5"/>
+                <text x="118" y="274" text-anchor="middle" font-family="Inter, sans-serif" font-size="11.5" font-weight="700" fill="#047857">CONFIRMED</text>
+                <text x="118" y="291" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="10" fill="#065f46">registered[count++] = s</text>
+
+                <line x1="295" y1="220" x2="335" y2="252" stroke="#d97706" stroke-width="2" marker-end="url(#arrowAmber)"/>
+                <text x="322" y="236" font-family="Inter, sans-serif" font-size="10" font-weight="600" fill="#b45309">No (Full)</text>
+                <rect x="242" y="254" width="185" height="48" rx="8" fill="#fffbeb" stroke="#d97706" stroke-width="1.5"/>
+                <text x="334" y="274" text-anchor="middle" font-family="Inter, sans-serif" font-size="11.5" font-weight="700" fill="#b45309">WAITLISTED (FIFO)</text>
+                <text x="334" y="291" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="10" fill="#92400e">enqueue(&amp;waitlist, s)</text>
+
+                <!-- Right panel: WITHDRAW -->
+                <rect x="475" y="10" width="435" height="310" rx="14" fill="#f8fafc" stroke="#e2e8f0" stroke-width="1.5"/>
+                <text x="493" y="34" font-family="Inter, sans-serif" font-size="13" font-weight="700" fill="#0f172a">B. withdrawStudent(courseId, usn)</text>
+
+                <rect x="580" y="50" width="225" height="36" rx="18" fill="#0f172a"/>
+                <text x="692" y="72" text-anchor="middle" font-family="Inter, sans-serif" font-size="12" font-weight="600" fill="#fff">Locate Student in Course</text>
+
+                <line x1="628" y1="86" x2="585" y2="116" stroke="#1d4ed8" stroke-width="2" marker-end="url(#arrowBlue)"/>
+                <text x="536" y="101" font-family="Inter, sans-serif" font-size="10" font-weight="600" fill="#1d4ed8">Confirmed</text>
+
+                <line x1="758" y1="86" x2="800" y2="116" stroke="#d97706" stroke-width="2" marker-end="url(#arrowAmber)"/>
+                <text x="794" y="101" font-family="Inter, sans-serif" font-size="10" font-weight="600" fill="#b45309">Waitlist</text>
+
+                <rect x="494" y="118" width="182" height="44" rx="8" fill="#eff6ff" stroke="#1d4ed8" stroke-width="1.5"/>
+                <text x="585" y="137" text-anchor="middle" font-family="Inter, sans-serif" font-size="11" font-weight="700" fill="#1d4ed8">Remove &amp; Shift Left</text>
+                <text x="585" y="152" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="10" fill="#1e40af">registeredCount--</text>
+
+                <rect x="708" y="118" width="184" height="44" rx="8" fill="#fffbeb" stroke="#d97706" stroke-width="1.5"/>
+                <text x="800" y="137" text-anchor="middle" font-family="Inter, sans-serif" font-size="11" font-weight="700" fill="#b45309">Unlink &amp; free(node)</text>
+                <text x="800" y="152" text-anchor="middle" font-family="Inter, sans-serif" font-size="10" fill="#92400e">Confirmed seats unchanged</text>
+
+                <line x1="585" y1="162" x2="585" y2="188" stroke="#1d4ed8" stroke-width="2" marker-end="url(#arrowBlue)"/>
+
+                <rect x="494" y="190" width="182" height="38" rx="8" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+                <text x="585" y="213" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="11" font-weight="600" fill="#0f172a">waitlist.size &gt; 0 ?</text>
+
+                <line x1="585" y1="228" x2="585" y2="254" stroke="#059669" stroke-width="2" marker-end="url(#arrowGreen)"/>
+                <text x="594" y="244" font-family="Inter, sans-serif" font-size="10" font-weight="600" fill="#047857">Yes</text>
+
+                <rect x="494" y="256" width="215" height="48" rx="8" fill="#ecfdf5" stroke="#059669" stroke-width="1.5"/>
+                <text x="601" y="276" text-anchor="middle" font-family="Inter, sans-serif" font-size="11.5" font-weight="700" fill="#047857">AUTO-PROMOTE</text>
+                <text x="601" y="293" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="10" fill="#065f46">dequeue() -&gt; registered[count++]</text>
+
+                <line x1="676" y1="209" x2="728" y2="209" stroke="#64748b" stroke-width="1.8" marker-end="url(#arrowSlate)"/>
+                <text x="692" y="202" font-family="Inter, sans-serif" font-size="10" font-weight="600" fill="#64748b">No</text>
+                <rect x="730" y="190" width="162" height="38" rx="8" fill="#f1f5f9" stroke="#94a3b8"/>
+                <text x="811" y="213" text-anchor="middle" font-family="Inter, sans-serif" font-size="11" font-weight="600" fill="#334155">Seat Released (vacant++)</text>
+              </svg>
+            </div>
+          </div>
+
+          <!-- Algorithms -->
+          <div class="card mt-20 sub-card">
+            <div class="card-header">
+              <div>
+                <h2 class="card-title">4. Key Algorithms</h2>
+                <p class="card-desc">Concise step-by-step logic corresponding directly to the modular C functions.</p>
+              </div>
+            </div>
+            <div class="algo-grid">
+              <div class="algo-box">
+                <h4>addCourse(sys, id, name, cap)</h4>
+                <ol>
+                  <li>Trim &amp; uppercase <code>id</code>; validate non-empty fields &amp; <code>1 ≤ cap ≤ 500</code>.</li>
+                  <li>Reject if <code>id</code> already exists in <code>sys-&gt;courses</code>.</li>
+                  <li>If <code>count == arrayCapacity</code>, double via <code>realloc()</code>.</li>
+                  <li>Allocate <code>calloc(cap, sizeof(Student))</code> and call <code>initQueue()</code>.</li>
+                </ol>
+              </div>
+              <div class="algo-box">
+                <h4>registerStudent(sys, id, usn, name)</h4>
+                <ol>
+                  <li>Normalize inputs and locate course <code>c</code>.</li>
+                  <li>Check both <code>c-&gt;registered[]</code> and <code>c-&gt;waitlist</code>; block duplicates.</li>
+                  <li>If <code>registeredCount &lt; capacity</code>, append directly (CONFIRMED).</li>
+                  <li>Else allocate <code>WaitlistNode</code> and <code>enqueue()</code> at <code>rear</code> (WAITLISTED).</li>
+                </ol>
+              </div>
+              <div class="algo-box">
+                <h4>withdrawStudent(sys, id, usn)</h4>
+                <ol>
+                  <li>If in <code>registered[rIdx]</code>, left-shift remaining elements and decrement count.</li>
+                  <li>Dequeue next eligible student from <code>front</code> of FIFO waitlist and insert.</li>
+                  <li>If only on waitlist, unlink node, update <code>front</code>/<code>rear</code>, and <code>free()</code>.</li>
+                  <li>Else report student not found in course.</li>
+                </ol>
+              </div>
+              <div class="algo-box">
+                <h4>expandCourseCapacity(sys, id, extra)</h4>
+                <ol>
+                  <li>Validate <code>extra &gt; 0</code> and <code>cap + extra ≤ 500</code>.</li>
+                  <li>Resize <code>c-&gt;registered</code> using <code>realloc()</code>; guard <code>NULL</code>.</li>
+                  <li>While seats remain &amp; waitlist non-empty, dequeue and auto-promote.</li>
+                  <li>Report promoted students or newly vacant seat count.</li>
+                </ol>
+              </div>
+            </div>
+          </div>
+
+          <!-- Interactive Automated Test Cases -->
+          <div class="card mt-20 sub-card">
+            <div class="card-header">
+              <div>
+                <h2 class="card-title">5. Test Cases &amp; Live Verification Suite (16 Cases)</h2>
+                <p class="card-desc">Runs against an isolated test instance (does not alter your live demo data) covering normal, boundary, invalid, overflow, underflow, and empty-structure cases.</p>
+              </div>
+              <div class="btn-group">
+                <span class="badge badge-neutral" id="testSummaryBadge">Not run yet</span>
+                <button class="btn btn-primary btn-sm no-print" id="btnRunAllTests">Run All 16 Tests</button>
+              </div>
+            </div>
+            <div class="table-wrap">
+              <table class="data-table">
+                <thead>
+                  <tr><th>ID</th><th>Category</th><th>Test Scenario</th><th>Expected Result</th><th>Status</th></tr>
+                </thead>
+                <tbody id="testCasesBody"></tbody>
+              </table>
+            </div>
+          </div>
+
+          <!-- Sample CLI Output -->
+          <div class="card mt-20 sub-card">
+            <div class="card-header">
+              <div>
+                <h2 class="card-title">6. Expected Sample CLI Output (Illustrative Transcript)</h2>
+                <p class="card-desc">Matches the exact <code>printf</code> output strings in <code>course_registration.c</code>.</p>
+              </div>
+              <button class="btn btn-secondary btn-sm no-print" id="btnCopyCliSample">Copy Output</button>
+            </div>
+            <pre class="code-block" id="cliSampleBlock"></pre>
+          </div>
+
+          <!-- Beyond a Lab Experiment -->
+          <div class="card mt-20 sub-card">
+            <div class="card-header">
+              <div>
+                <h2 class="card-title">7. How This Goes Beyond a Prescribed Lab Experiment</h2>
+                <p class="card-desc">Addresses the originality requirement of the General Instructions.</p>
+              </div>
+            </div>
+            <ul class="clean-bullets">
+              <li><strong>Two-tier dynamic memory architecture:</strong> Combines a dynamically resizing <code>Course *</code> array (<code>realloc</code>) with per-course <code>Student *</code> rosters (<code>calloc</code> / <code>realloc</code>) and unbounded linked FIFO queues.</li>
+              <li><strong>Automatic cross-structure state transition:</strong> Withdrawing from the confirmed array triggers an eligibility-checked FIFO <code>dequeue()</code> and auto-allocates the freed seat.</li>
+              <li><strong>Domain-level invariants:</strong> Enforces case-insensitive unique Course IDs, blocks duplicate USNs across both confirmed and waitlisted structures, supports middle-of-queue waitlist removal, and handles capacity expansion with cascading promotions.</li>
+              <li><strong>Interactive visual &amp; testing companion:</strong> Provides live heap address visualization, CSV export, printable reports, and an isolated 16-case test suite alongside the standalone C11 code.</li>
+            </ul>
+          </div>
+        </section>
+
+        <!-- VIEW 7: C Source Code & CO Mapping -->
+        <section class="view" id="view-code">
+          <div class="co-grid">
+            <div class="card co-card">
+              <div class="co-badge-lg">CO1</div>
+              <h3>Structures & Memory Design</h3>
+              <p>Models <code>Student</code>, <code>WaitlistNode</code>, <code>WaitlistQueue</code>, <code>Course</code>, and <code>CourseSystem</code> with <code>malloc</code>, <code>calloc</code>, <code>realloc</code>, and complete <code>free</code> cleanup.</p>
+            </div>
+            <div class="card co-card">
+              <div class="co-badge-lg">CO2</div>
+              <h3>Linear Data Structures & Pointers</h3>
+              <p>Combines dynamic arrays for O(1) indexed seat storage with pointer-linked FIFO queues (<code>front</code>/<code>rear</code>) for fair waiting-list management.</p>
+            </div>
+            <div class="card co-card">
+              <div class="co-badge-lg">CO4</div>
+              <h3>Problem Solving & Constraints</h3>
+              <p>Enforces unique Course IDs, blocks duplicate USNs per course, handles overflow queueing, left-shifts on withdrawal, and auto-promotes eligible students.</p>
+            </div>
+          </div>
+
+          <div class="card mt-20">
+            <div class="card-header">
+              <div>
+                <h2 class="card-title">Complexity Analysis</h2>
+                <p class="card-desc">Time and space complexity across operations in the C implementation.</p>
+              </div>
+            </div>
+            <div class="table-wrap">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th>Operation</th>
+                    <th>Data Structure Used</th>
+                    <th>Time Complexity</th>
+                    <th>Notes</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td>Add Elective Course</td>
+                    <td>Dynamic Array (<code>Course *</code>)</td>
+                    <td class="mono">O(C) / Amortized O(1)</td>
+                    <td>Unique ID check over <code>C</code> courses; doubles via <code>realloc</code>.</td>
+                  </tr>
+                  <tr>
+                    <td>Register Student (Seat Open)</td>
+                    <td>Dynamic Array (<code>Student *</code>)</td>
+                    <td class="mono">O(S + Q)</td>
+                    <td>Duplicate check in confirmed (<code>S</code>) & waitlist (<code>Q</code>), append O(1).</td>
+                  </tr>
+                  <tr>
+                    <td>Register Student (Full)</td>
+                    <td>FIFO Queue (<code>WaitlistQueue</code>)</td>
+                    <td class="mono">O(S + Q)</td>
+                    <td>Duplicate check then pointer-based <code>enqueue</code> at <code>rear</code> in O(1).</td>
+                  </tr>
+                  <tr>
+                    <td>Withdraw + Auto-Promote</td>
+                    <td>Dynamic Array + FIFO Queue</td>
+                    <td class="mono">O(S)</td>
+                    <td>Left-shift array on confirmed removal; <code>dequeue</code> from <code>front</code> is O(1).</td>
+                  </tr>
+                  <tr>
+                    <td>Search by Student USN</td>
+                    <td>All Courses & Queues</td>
+                    <td class="mono">O(Σ(Sᵢ + Qᵢ))</td>
+                    <td>Returns both confirmed seats and exact FIFO queue positions.</td>
+                  </tr>
+                  <tr>
+                    <td>Search by Course ID</td>
+                    <td>Dynamic Course Array</td>
+                    <td class="mono">O(C + S + Q)</td>
+                    <td>Displays roster, ordered waitlist, and vacant seat count.</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <div class="card mt-20">
+            <div class="card-header">
+              <div>
+                <h2 class="card-title">Companion C Implementation — <code>course_registration.c</code></h2>
+                <p class="card-desc">Compile locally with: <code class="cmd-inline">gcc -Wall -Wextra -std=c11 course_registration.c -o course_registration</code></p>
+              </div>
+              <div class="btn-group">
+                <button class="btn btn-secondary btn-sm" id="btnCopyCode">Copy C Code</button>
+                <button class="btn btn-primary btn-sm" id="btnDownloadCode">Download .c</button>
+              </div>
+            </div>
+            <pre class="code-block"><code id="cSourceCode"></code></pre>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <!-- Slide-out Live C Operation Trace Drawer -->
+  <aside class="log-drawer" id="logDrawer" aria-label="Live C Operation Trace">
+    <div class="log-drawer-head">
+      <div>
+        <h3>C Operation Trace Log</h3>
+        <p>Mirrors simulated pointer & memory calls</p>
+      </div>
+      <div class="btn-group">
+        <button class="btn btn-ghost btn-sm" id="btnClearLog">Clear</button>
+        <button class="icon-btn" id="btnCloseLog" aria-label="Close trace log">✕</button>
+      </div>
+    </div>
+    <div class="log-list" id="logList"></div>
+  </aside>
+
+  <!-- Add Course Modal -->
+  <div class="modal-backdrop" id="addCourseModal" aria-hidden="true">
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="addCourseModalTitle">
+      <div class="modal-head">
+        <div>
+          <h2 id="addCourseModalTitle">Add Elective Course</h2>
+          <p>Enforces unique Course ID and allocates <code>Student *registered</code>.</p>
+        </div>
+        <button class="icon-btn" id="closeAddCourseModal" aria-label="Close modal">✕</button>
+      </div>
+      <form id="addCourseForm" class="form" novalidate>
+        <div class="form-row">
+          <div class="field">
+            <label for="newCourseId">Unique Course ID</label>
+            <input type="text" id="newCourseId" class="mono" placeholder="e.g. CS305" maxlength="15" required />
+          </div>
+          <div class="field">
+            <label for="newCourseCap">Enrolment Capacity</label>
+            <input type="number" id="newCourseCap" min="1" max="50" value="3" required />
+          </div>
+        </div>
+        <div class="field">
+          <label for="newCourseName">Course Name</label>
+          <input type="text" id="newCourseName" placeholder="e.g. Distributed Systems" maxlength="63" required />
+        </div>
+        <div class="inline-feedback" id="addCourseFeedback"></div>
+        <div class="modal-foot">
+          <button type="button" class="btn btn-secondary" id="cancelAddCourse">Cancel</button>
+          <button type="submit" class="btn btn-primary">Allocate & Add Course</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Toast Container -->
+  <div class="toast-stack" id="toastStack" aria-live="polite" aria-atomic="true"></div>
+
+  <script src="c_source.js"></script>
+  <script src="report_doc.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
